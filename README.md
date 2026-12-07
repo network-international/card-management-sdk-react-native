@@ -28,6 +28,9 @@ Development requires the following toolchain:
 
 Gradle 9.3.1 is downloaded by the wrapper. React Native, the React Native CLI, the Android Gradle Plugin, and Kotlin are installed through Yarn and Gradle and do not need separate global installations.
 
+CI builds the iOS example with Xcode 27 for the arm64 simulator. The x86_64
+simulator is not currently verified by CI.
+
 ## Installation
 The SDK can be added via [npm](https://docs.npmjs.com) or [yarn](https://classic.yarnpkg.com/). Refer to the CONTRIBUTING.md file for the example app installation steps. 
 The SDK requires the following dependencies: @react-native-clipboard/clipboard, react-native-linear-gradient. If you did not already, please install them before installing the SDK.

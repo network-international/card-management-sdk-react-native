@@ -3,6 +3,8 @@
 ## Fixes and improvements
 
 - Bundle the checksum-verified Core 0.1.1 XCFramework when preparing the npm package, so CocoaPods path installations do not depend on a locally cached framework.
+- Exclude vendored Core headers from the wrapper's CocoaPods source files.
+- Validate the iOS example in CI with Xcode 27 on the arm64 simulator; x86_64 simulator builds are not currently verified by CI.
 
 ---
 

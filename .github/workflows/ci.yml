@@ -64,7 +64,7 @@ jobs:
 
   ios:
     name: iOS example
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -81,4 +81,4 @@ jobs:
       - run: bash scripts/prepare-core-ios.sh
       - run: bundle exec pod install --project-directory=ios
         working-directory: example
-      - run: yarn example build:ios
+      - run: yarn example build:ios ARCHS=arm64
