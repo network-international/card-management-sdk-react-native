@@ -55,6 +55,8 @@ jobs:
           java-version: '17'
           cache: gradle
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
       - run: corepack enable
       - run: yarn install --immutable
@@ -71,10 +73,12 @@ jobs:
           cache: yarn
       - uses: ruby/setup-ruby@v1
         with:
+          ruby-version: '3.2'
           bundler-cache: true
           working-directory: example
       - run: corepack enable
       - run: yarn install --immutable
+      - run: bash scripts/prepare-core-ios.sh
       - run: bundle exec pod install --project-directory=ios
         working-directory: example
       - run: yarn example build:ios
