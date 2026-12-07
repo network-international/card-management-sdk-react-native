@@ -1,6 +1,6 @@
 {
   "name": "@networkinternational/ni-card-management-sdk",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "SDKs to help card issuers to consume our APIs from iOS applications.",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
@@ -13,6 +13,7 @@
     "android",
     "ios",
     "cpp",
+    "scripts/prepare-core-ios.sh",
     "*.podspec",
     "!ios/build",
     "!android/build",
@@ -32,6 +33,7 @@
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
     "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build lib",
     "prepare": "bob build",
+    "prepack": "bash scripts/prepare-core-ios.sh",
     "release": "release-it"
   },
   "keywords": [

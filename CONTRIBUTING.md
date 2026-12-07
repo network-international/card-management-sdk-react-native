@@ -31,6 +31,8 @@ yarn install --immutable
 
 > Since the project relies on Yarn workspaces, you cannot use [`npm`](https://github.com/npm/cli) for development.
 
+For the iOS example, run `bash scripts/prepare-core-ios.sh` before installing pods. The local path pod does not run CocoaPods' `prepare_command`. The script downloads Core 0.1.1 and verifies its checksum. It refuses to overwrite a different existing framework.
+
 The [example app](/example/) demonstrates usage of the library. You need to run it to test any changes you make.
 
 It is configured to use the local version of the library, so any changes you make to the library's source code will be reflected in the example app. Changes to the library's JavaScript code will be reflected in the example app without a rebuild, but native code changes will require a rebuild of the example app.
@@ -103,13 +105,9 @@ Our pre-commit hooks verify that the linter and tests pass when committing.
 
 ### Publishing to npm
 
-We use [release-it](https://github.com/release-it/release-it) to make it easier to publish new versions. It handles common tasks like bumping version based on semver, creating tags and releases etc.
+Prepare and validate the version on a release branch, including a clean iOS example build and an npm package dry run. The npm `prepack` step downloads and verifies the Core XCFramework so it is included in the published package. Review and merge the release branch before creating a tag or publishing.
 
-To publish new versions, run the following:
-
-```sh
-yarn release
-```
+Verify the Git and registry identities before publishing from the validated commit. Do not run `yarn release` from an unreviewed branch: it can commit, tag, push, and publish.
 
 ### Scripts
 

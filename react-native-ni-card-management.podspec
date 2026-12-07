@@ -23,20 +23,7 @@ Pod::Spec.new do |s|
   s.exclude_files = "ios/NiCardManagement-Bridging-Header.h"
   s.swift_version = "5.0"
 
-  # Core is SPM/binary-only. Fetch XCFramework from the public Release (no UI SDK).
-  core_version = "0.1.1"
-  s.prepare_command = <<-CMD
-    set -euo pipefail
-    VERSION="#{core_version}"
-    ZIP="NICardManagementSDKCore.xcframework.zip"
-    URL="https://github.com/network-international/card-management-sdk-core/releases/download/${VERSION}/${ZIP}"
-    mkdir -p ios/Frameworks
-    if [ ! -d "ios/Frameworks/NICardManagementSDKCore.xcframework" ]; then
-      curl -fsSL -o "ios/Frameworks/${ZIP}" "${URL}"
-      unzip -qo "ios/Frameworks/${ZIP}" -d ios/Frameworks
-      rm -f "ios/Frameworks/${ZIP}"
-    fi
-  CMD
+  s.prepare_command = "bash scripts/prepare-core-ios.sh"
   s.vendored_frameworks = "ios/Frameworks/NICardManagementSDKCore.xcframework"
 
   # Use install_modules_dependencies helper to install the dependencies if React Native version >=0.71.0.
