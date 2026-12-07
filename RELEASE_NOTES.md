@@ -1,3 +1,19 @@
+# React Native Card Management SDK v2.2.1
+
+## Fixes and improvements
+
+- Bundle the checksum-verified Core 0.1.1 XCFramework when preparing the npm package, so CocoaPods path installations do not depend on a locally cached framework.
+
+---
+
+# React Native Card Management SDK v2.2.0
+
+## Native dependency updates
+
+- The iOS wrapper now consumes `NICardManagementSDKCore` 0.1.1 as an XCFramework and no longer depends on the legacy `NICardManagementSDK` CocoaPod.
+
+---
+
 # React Native Card Management SDK v2.1.0
 
 ## Fixes and improvements

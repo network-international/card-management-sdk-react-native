@@ -10,7 +10,6 @@ PODS:
   - hermes-engine (250829098.0.16):
     - hermes-engine/Pre-built (= 250829098.0.16)
   - hermes-engine/Pre-built (250829098.0.16)
-  - NICardManagementSDK (2.1.7)
   - RCT-Folly (2024.11.18.00):
     - boost
     - DoubleConversion
@@ -1931,14 +1930,13 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-ni-card-management (2.0.0):
+  - react-native-ni-card-management (2.2.1):
     - boost
     - DoubleConversion
     - fast_float
     - fmt
     - glog
     - hermes-engine
-    - NICardManagementSDK (= 2.1.7)
     - RCT-Folly
     - RCT-Folly/Fabric
     - RCTRequired
@@ -2803,7 +2801,6 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
-    - NICardManagementSDK
     - SocketRocket
 
 EXTERNAL SOURCES:
@@ -2986,7 +2983,6 @@ SPEC CHECKSUMS:
   fmt: 530618a01105dae0fa3a2f27c81ae11fa8f67eac
   glog: e56ede4028c4b7418e6b1195a36b1656bb35e225
   hermes-engine: ee638f491f48750d4184cb060798321e1dcd103c
-  NICardManagementSDK: c8f099f09ca9c125e7a54f2e74de468ad9087cfd
   RCT-Folly: 36c4f904fb6cd0219dcb76b94e9502d2a72fab0b
   RCTDeprecation: debcd5d989dc39edd50d61566b56e96da1c167b0
   RCTRequired: f06ef156c6b0244ac76aa51ef2e830a1a13004c8
@@ -3024,7 +3020,7 @@ SPEC CHECKSUMS:
   React-Mapbuffer: 187c03c70cba972bba8786b581897d8e1ae6bdc3
   React-microtasksnativemodule: e130d410da41cad9b9776c492e6f8c07ad7b34df
   React-mutationobservernativemodule: 7f5f4da31e906da2100a432672c55cb2096570e1
-  react-native-ni-card-management: 22bb517c3a836cde0bcd143a60f9593cc5ada045
+  react-native-ni-card-management: d09b634b00ea2a549330cf7c30db5d059b819449
   react-native-safe-area-context: ebd2c2ece5e6e650a6963184039ec8cfd8960d86
   React-NativeModulesApple: 964558d22b90c45c1ad5900410addd8e2362e9a2
   React-networking: ac799e9c5ccd2d62435a2f41dc2833cc4ec331a8
