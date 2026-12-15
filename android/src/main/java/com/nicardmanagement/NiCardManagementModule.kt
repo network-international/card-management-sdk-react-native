@@ -3,6 +3,7 @@ package com.nicardmanagement
 import com.facebook.react.bridge.Promise
 
 import ae.network.nicardmanagementsdk.api.implementation.NICardManagement
+import ae.network.nicardmanagementsdk.api.models.output.NIErrorResponse
 import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
@@ -28,8 +29,20 @@ class NiCardManagementModule(reactContext: ReactApplicationContext) :
     if (chain.size == 1) {
       return throwable.message ?: throwable::class.java.simpleName
     }
+
     return chain.joinToString(" | caused by ") {
       "${it::class.java.simpleName}: ${it.message ?: "no message"}"
+    }
+  }
+
+  private fun makeBridgeError(error: NIErrorResponse) = Arguments.createMap().apply {
+    putString("domain", "com.NICardManagementSDK")
+    putString("code", error.error.name)
+    putString("message", error.errorMessage)
+    runCatching {
+      error.javaClass.getMethod("getUniqueReferenceCode").invoke(error) as? String
+    }.getOrNull()?.let {
+      putString("uniqueReferenceCode", it)
     }
   }
 
@@ -44,8 +57,7 @@ class NiCardManagementModule(reactContext: ReactApplicationContext) :
                     val detailsResponse = NICardManagement.getCardDetails(input)
 
                     if (detailsResponse.isError != null) {
-                        val errorMessage = detailsResponse.isError!!.errorMessage ?: "An error occurred"
-                        cb.invoke(errorMessage, null)
+                        cb.invoke(makeBridgeError(detailsResponse.isError!!), null)
                     } else {
                         val response = Arguments.createMap()
                         response.putString("clearPan", detailsResponse.details!!.clearPan)
@@ -76,8 +88,7 @@ class NiCardManagementModule(reactContext: ReactApplicationContext) :
                     val detailsResponse = NICardManagement.setPin(pin, input)
 
                     if (detailsResponse.isError != null) {
-                        val errorMessage = detailsResponse.isError!!.errorMessage ?: "An error occurred"
-                        cb.invoke(errorMessage, null)
+                        cb.invoke(makeBridgeError(detailsResponse.isError!!), null)
                     } else {
                         val response = detailsResponse.isSuccess!!.message
                         cb.invoke(null, response)
@@ -102,8 +113,7 @@ class NiCardManagementModule(reactContext: ReactApplicationContext) :
                     val detailsResponse = NICardManagement.verifyPin(pin, input)
 
                     if (detailsResponse.isError != null) {
-                        val errorMessage = detailsResponse.isError!!.errorMessage ?: "An error occurred"
-                        cb.invoke(errorMessage, null)
+                        cb.invoke(makeBridgeError(detailsResponse.isError!!), null)
                     } else {
                         val response = detailsResponse.isSuccess!!.message
                         cb.invoke(null, response)
@@ -128,8 +138,7 @@ class NiCardManagementModule(reactContext: ReactApplicationContext) :
                     val detailsResponse = NICardManagement.changePin(oldPin, newPin, input)
 
                     if (detailsResponse.isError != null) {
-                        val errorMessage = detailsResponse.isError!!.errorMessage ?: "An error occurred"
-                        cb.invoke(errorMessage, null)
+                        cb.invoke(makeBridgeError(detailsResponse.isError!!), null)
                     } else {
                         val response = detailsResponse.isSuccess!!.message
                         cb.invoke(null, response)
@@ -154,8 +163,7 @@ class NiCardManagementModule(reactContext: ReactApplicationContext) :
                     val detailsResponse = NICardManagement.viewPin(input)
 
                     if (detailsResponse.error != null) {
-                        val errorMessage = detailsResponse.error!!.errorMessage ?: "An error occurred"
-                        cb.invoke(errorMessage, null)
+                        cb.invoke(makeBridgeError(detailsResponse.error!!), null)
                     } else {
                         val response = detailsResponse.pin!!.encrypted_pin
                         cb.invoke(null, response)

@@ -32,4 +32,19 @@ describe('normalizeNativeError', () => {
       message: 'unauthorized',
     });
   });
+
+  it('preserves the network correlation code', () => {
+    expect(
+      normalizeNativeError({
+        code: 502,
+        message: 'gateway error',
+        uniqueReferenceCode: 'reference-502',
+      })
+    ).toEqual({
+      domain: 'com.nicardmanagement.bridge',
+      code: 502,
+      message: 'gateway error',
+      uniqueReferenceCode: 'reference-502',
+    });
+  });
 });

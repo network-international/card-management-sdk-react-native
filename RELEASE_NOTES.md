@@ -1,3 +1,13 @@
+# React Native Card Management SDK v2.3.0
+
+## Fixes and improvements
+
+- Expose `uniqueReferenceCode` on normalized native errors when the backend returns the response correlation header.
+- Upgrade Android and iOS native Core to `0.2.0` and bundle the checksum-verified Core XCFramework for CocoaPods consumers.
+- Validate the wrapper and both native example applications against the published Core binaries.
+
+---
+
 # React Native Card Management SDK v2.2.1
 
 ## Fixes and improvements
