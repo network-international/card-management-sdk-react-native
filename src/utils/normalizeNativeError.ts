@@ -19,6 +19,7 @@ const normalizeNativeError = (err: unknown): NIErrorResponse => {
       code?: unknown;
       errorMessage?: unknown;
       errorCode?: unknown;
+      uniqueReferenceCode?: unknown;
     };
 
     const message =
@@ -41,6 +42,9 @@ const normalizeNativeError = (err: unknown): NIErrorResponse => {
           ? candidate.errorCode
           : DEFAULT_CODE,
       message,
+      ...(typeof candidate.uniqueReferenceCode === 'string'
+        ? { uniqueReferenceCode: candidate.uniqueReferenceCode }
+        : {}),
     };
   }
 

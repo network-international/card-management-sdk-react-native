@@ -12,7 +12,7 @@ const { tmpdir } = require('node:os');
 const path = require('node:path');
 
 const checksum =
-  '8906cf095802e43cd966013df0f651d1e253b00b04ab1269d93f978488c9585a';
+  '80fb435b36869d892371e6f158308a30139ffbcf3ebc13cf487dd4545978028a';
 
 (process.platform === 'win32' ? describe.skip : describe)(
   'prepare-core-ios',

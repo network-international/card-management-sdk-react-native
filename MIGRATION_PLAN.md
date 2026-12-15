@@ -143,7 +143,7 @@ Date: 2026-07-15
 ### Final native dependency state
 
 - Android native SDK pin is `2.3.0` in `android/gradle.properties` (`NiCardManagement_nativeSdkVersion`).
-- iOS uses Core `0.1.1`, downloaded as an XCFramework by `react-native-ni-card-management.podspec`; it has no dependency on the legacy `NICardManagementSDK` CocoaPod.
+- iOS uses Core `0.2.0`, downloaded as an XCFramework by `react-native-ni-card-management.podspec`; it has no dependency on the legacy `NICardManagementSDK` CocoaPod.
 
 ### Android integration fixes applied
 

@@ -15,6 +15,7 @@ export interface NIErrorResponse {
   domain: string;
   code: string | number;
   message: string;
+  uniqueReferenceCode?: string;
 }
 
 export interface NIGetCardSuccessResponse {

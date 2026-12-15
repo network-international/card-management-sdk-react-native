@@ -43,14 +43,21 @@ private func parseExtraHeaders(from connectionProperties: NSDictionary?) -> [Str
   return extraHeaders
 }
 
-private func makeBridgeError(errorCode: String?, errorMessage: String?) -> [String: Any] {
-  let parsedErrorCode = Int(errorCode ?? "") ?? 500
+private func makeBridgeError(_ error: NIErrorResponse) -> [String: Any] {
+  let parsedErrorCode = Int(error.errorCode) ?? 500
 
-  return [
+  var result: [String: Any] = [
     "domain": "com.NICardManagementSDK",
     "code": parsedErrorCode,
-    "message": errorMessage ?? "Unknown error",
+    "message": error.errorMessage,
   ]
+  let uniqueReferenceCode = Mirror(reflecting: error).children.first {
+    $0.label == "uniqueReferenceCode"
+  }?.value as? String
+  if let uniqueReferenceCode {
+    result["uniqueReferenceCode"] = uniqueReferenceCode
+  }
+  return result
 }
 
 func createNICardManagementAPIInstance(from input: NSDictionary) -> NICardManagementAPI {
@@ -93,7 +100,7 @@ class NiCardManagement: NSObject {
 
       sdk.getCardDetails() { successResponse, errorResponse, completion in
           if let error = errorResponse {
-            callback([makeBridgeError(errorCode: error.errorCode, errorMessage: error.errorMessage), NSNull()])
+            callback([makeBridgeError(error), NSNull()])
           } else if let success = successResponse {
            let cardDetailsObject: [String: Any?] = [
                            "clearPan": success.clearPan,
@@ -113,7 +120,7 @@ class NiCardManagement: NSObject {
       
       sdk.setPin(pin: pin) { successResponse, errorResponse, completion in
           if let error = errorResponse {
-            callback([makeBridgeError(errorCode: error.errorCode, errorMessage: error.errorMessage), NSNull()])
+            callback([makeBridgeError(error), NSNull()])
           } else if let success = successResponse {
             callback([NSNull(), success.message])
           }
@@ -127,7 +134,7 @@ class NiCardManagement: NSObject {
 
       sdk.changePin(oldPin: oldPin, newPin: newPin) { successResponse, errorResponse, completion in
         if let error = errorResponse {
-          callback([makeBridgeError(errorCode: error.errorCode, errorMessage: error.errorMessage), NSNull()])
+          callback([makeBridgeError(error), NSNull()])
         } else if let success = successResponse {
           callback([NSNull(), success.message])
         }
@@ -140,7 +147,7 @@ class NiCardManagement: NSObject {
       
       sdk.verifyPin(pin: pin) { successResponse, errorResponse, completion in
         if let error = errorResponse {
-          callback([makeBridgeError(errorCode: error.errorCode, errorMessage: error.errorMessage), NSNull()])
+          callback([makeBridgeError(error), NSNull()])
         } else if let success = successResponse {
           callback([NSNull(), success.message])
         }
@@ -153,7 +160,7 @@ class NiCardManagement: NSObject {
 
       sdk.getPin() { successResponse, errorResponse, completion in
         if let error = errorResponse {
-          callback([makeBridgeError(errorCode: error.errorCode, errorMessage: error.errorMessage), NSNull()])
+          callback([makeBridgeError(error), NSNull()])
         } else if let success = successResponse {
           callback([NSNull(), success])
         }
