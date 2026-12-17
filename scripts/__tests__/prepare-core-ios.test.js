@@ -12,13 +12,14 @@ const { tmpdir } = require('node:os');
 const path = require('node:path');
 
 const checksum =
-  '8906cf095802e43cd966013df0f651d1e253b00b04ab1269d93f978488c9585a';
+  'ae1615d816f23cf31d2a192421189ffbd6bdce3194cb9eafd8dc8555d1dd2bf8';
 
 (process.platform === 'win32' ? describe.skip : describe)(
   'prepare-core-ios',
   () => {
     let root;
     let framework;
+    let curlLog;
 
     beforeEach(() => {
       root = mkdtempSync(path.join(tmpdir(), 'ni-core-test-'));
@@ -34,9 +35,10 @@ const checksum =
         'Frameworks',
         'NICardManagementSDKCore.xcframework'
       );
+      curlLog = path.join(root, 'curl-url');
 
       const commands = {
-        curl: 'printf archive > "$4"',
+        curl: 'printf "%s" "$2" > "$FAKE_CURL_LOG"; printf archive > "$4"',
         shasum: 'printf "%s  %s\\n" "$FAKE_CHECKSUM" "$3"',
         unzip:
           'mkdir -p "$4/NICardManagementSDKCore.xcframework"; printf verified > "$4/NICardManagementSDKCore.xcframework/Info.plist"',
@@ -61,6 +63,7 @@ const checksum =
           env: {
             ...process.env,
             FAKE_CHECKSUM: fakeChecksum,
+            FAKE_CURL_LOG: curlLog,
             PATH: `${path.join(root, 'bin')}:${process.env.PATH}`,
           },
         }
@@ -69,6 +72,9 @@ const checksum =
 
     it('installs a verified framework and accepts an identical cached copy', () => {
       expect(prepare().status).toBe(0);
+      expect(readFileSync(curlLog, 'utf8')).toBe(
+        'https://github.com/network-international/card-management-sdk-core/releases/download/0.1.2/NICardManagementSDKCore.xcframework.zip'
+      );
       expect(readFileSync(path.join(framework, 'Info.plist'), 'utf8')).toBe(
         'verified'
       );

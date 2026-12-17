@@ -1,8 +1,20 @@
+# React Native Card Management SDK v2.2.2
+
+## Fixes and improvements
+
+- Pin Android Core to `ae.network:ni-card-management-sdk-core:0.1.2` and use the matching checksum-verified iOS Core `0.1.2` XCFramework.
+- Preserve the React Native public API while updating certificate common-name (CN) compatibility in Core.
+- Retain the React Native 0.86.2, Node.js 22.13+, and existing 2.2.x development-tooling constraints.
+
+---
+
 # React Native Card Management SDK v2.2.1
 
 ## Fixes and improvements
 
 - Bundle the checksum-verified Core 0.1.1 XCFramework when preparing the npm package, so CocoaPods path installations do not depend on a locally cached framework.
+- Exclude vendored Core headers from the wrapper's CocoaPods source files.
+- Validate the iOS example in CI with Xcode 27 on the arm64 simulator; x86_64 simulator builds are not currently verified by CI.
 
 ---
 

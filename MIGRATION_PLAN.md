@@ -142,8 +142,8 @@ Date: 2026-07-15
 
 ### Final native dependency state
 
-- Android native SDK pin is `2.3.0` in `android/gradle.properties` (`NiCardManagement_nativeSdkVersion`).
-- iOS uses Core `0.1.1`, downloaded as an XCFramework by `react-native-ni-card-management.podspec`; it has no dependency on the legacy `NICardManagementSDK` CocoaPod.
+- Android Core pin is `0.1.2` in `android/gradle.properties` (`NiCardManagement_coreSdkVersion`).
+- iOS uses Core `0.1.2`, downloaded as an XCFramework by `react-native-ni-card-management.podspec`; it has no dependency on the legacy `NICardManagementSDK` CocoaPod.
 
 ### Android integration fixes applied
 
@@ -160,7 +160,7 @@ Date: 2026-07-15
   - Android: `yarn workspace react-native-ni-card-management-example build:android` -> `BUILD SUCCESSFUL`.
   - iOS: `yarn workspace react-native-ni-card-management-example build:ios` -> `** BUILD SUCCEEDED **`.
 - Typecheck remains green after input/interface and bridge compatibility updates.
-- Example scripts now run `check:node` before Metro start commands to fail fast with a clear message when Node is below `22.11.0` (avoids opaque Metro `configs.toReversed is not a function` failures under Node 18).
+- Example scripts now run `check:node` before Metro start commands to fail fast with a clear message when Node is below `22.13.0` (avoids opaque Metro `configs.toReversed is not a function` failures under Node 18).
 
 ## 6) Flutter SDK Pattern Review (Step 3)
 

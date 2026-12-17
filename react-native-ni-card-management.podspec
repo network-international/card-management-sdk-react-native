@@ -20,7 +20,10 @@ Pod::Spec.new do |s|
   s.source       = { :git => source_url, :tag => "v#{s.version}" }
   s.source_files = "ios/**/*.{h,m,mm,swift}"
 
-  s.exclude_files = "ios/NiCardManagement-Bridging-Header.h"
+  s.exclude_files = [
+    "ios/NiCardManagement-Bridging-Header.h",
+    "ios/Frameworks/**/*.{h,m,mm,swift}"
+  ]
   s.swift_version = "5.0"
 
   s.prepare_command = "bash scripts/prepare-core-ios.sh"

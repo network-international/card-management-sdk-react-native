@@ -28,6 +28,9 @@ Development requires the following toolchain:
 
 Gradle 9.3.1 is downloaded by the wrapper. React Native, the React Native CLI, the Android Gradle Plugin, and Kotlin are installed through Yarn and Gradle and do not need separate global installations.
 
+CI builds the iOS example with Xcode 27 for the arm64 simulator. The x86_64
+simulator is not currently verified by CI.
+
 ## Installation
 The SDK can be added via [npm](https://docs.npmjs.com) or [yarn](https://classic.yarnpkg.com/). Refer to the CONTRIBUTING.md file for the example app installation steps. 
 The SDK requires the following dependencies: @react-native-clipboard/clipboard, react-native-linear-gradient. If you did not already, please install them before installing the SDK.
@@ -710,7 +713,7 @@ The real cause is only visible via `adb logcat -s SelfSignedCertificate:D`.
 
 #### R8 and ProGuard
 
-No action is required. Core `0.1.1` (`ae.network:ni-card-management-sdk-core`) declares the necessary keep rules through `consumerProguardFiles`, and they are merged into your application's shrinker configuration automatically, including under R8 full mode. Do not add `-dontobfuscate` workarounds or remove those rules.
+No action is required. Core `0.1.2` (`ae.network:ni-card-management-sdk-core`) declares the necessary keep rules through `consumerProguardFiles`, and they are merged into your application's shrinker configuration automatically, including under R8 full mode. Do not add `-dontobfuscate` workarounds or remove those rules.
 
 If you are pinned to an older release that predates those rules, add them to your own `proguard-rules.pro`:
 
@@ -794,7 +797,8 @@ Inspect only test or UAT traffic. Requests can contain authentication tokens, ca
 
 - CocoaPods source tags use `v{version}` format and are resolved from `repository` metadata (fallback to `homepage`).
 - Native Core is pinned on Android (`NiCardManagement_coreSdkVersion`) and in the iOS podspec prepare_command (XCFramework Release tag). The iOS podspec does not depend on the legacy `NICardManagementSDK` CocoaPod.
-- Current validated Core pin: `0.1.1` (Android Maven + iOS XCFramework).
+- Current validated Core pin: `0.1.2` (Android Maven + iOS XCFramework).
+- Core `0.1.2` retains the React Native SDK's public API and updates certificate common-name (CN) compatibility.
 - Android library-side New Architecture is opt-in via `NiCardManagement_newArchEnabled`; keep it disabled by default so app-level `newArchEnabled=true` does not make the SDK module run React codegen for third-party dependency specs (which can cause duplicate generated classes such as `RNCSafeAreaProviderManagerDelegate`).
 - Flipper was a desktop debugging platform for inspecting network traffic, logs, React components, layouts, and databases. React Native no longer includes the generated Flipper integration in current templates, so the obsolete, release-only `ReactNativeFlipper.java` no-op scaffold was removed. It did not initialize Flipper or import Flipper libraries, and no Flipper dependency remains in the JavaScript, Android, or iOS dependency graphs. Use React Native DevTools for the supported debugging workflow; removing the scaffold does not affect application runtime behavior.
 - Jetifier rewrites dependencies from the legacy Android Support Library (`android.support.*`) to AndroidX (`androidx.*`). It is disabled because the current dependency graph is AndroidX-native, avoiding unnecessary transformation during builds. Restore `android.enableJetifier=true` only if a future dependency still contains legacy support-library references and fails to build without rewriting.
