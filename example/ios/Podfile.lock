@@ -1930,7 +1930,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-ni-card-management (2.3.0):
+  - react-native-ni-card-management (2.3.1):
     - boost
     - DoubleConversion
     - fast_float
@@ -3020,7 +3020,7 @@ SPEC CHECKSUMS:
   React-Mapbuffer: 187c03c70cba972bba8786b581897d8e1ae6bdc3
   React-microtasksnativemodule: e130d410da41cad9b9776c492e6f8c07ad7b34df
   React-mutationobservernativemodule: 7f5f4da31e906da2100a432672c55cb2096570e1
-  react-native-ni-card-management: bde1395216a631bf6a429efc07fdfa4303bf0583
+  react-native-ni-card-management: f6191c9ae9f4c765ea883dcd5e6dec937a16e293
   react-native-safe-area-context: ebd2c2ece5e6e650a6963184039ec8cfd8960d86
   React-NativeModulesApple: 964558d22b90c45c1ad5900410addd8e2362e9a2
   React-networking: ac799e9c5ccd2d62435a2f41dc2833cc4ec331a8
