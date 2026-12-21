@@ -1,3 +1,13 @@
+# React Native Card Management SDK v2.3.2
+
+## Fixes and improvements
+
+- Pin Android and iOS Core to `0.2.2`, preserving Gson `@SerializedName` metadata in minified Android release AARs.
+- Restore Android request/response wire field names and prevent backend `error_code=1000` / `validation failed` responses caused by Core DTO field obfuscation.
+- React Native Android releases `2.2.0` through `2.3.1` depend on affected Core `0.1.1`–`0.2.1`; migrate directly to `2.3.2`. Older RN lines do not receive backports.
+
+---
+
 # React Native Card Management SDK v2.3.1
 
 ## Fixes and improvements

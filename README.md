@@ -715,7 +715,7 @@ The real cause is only visible via `adb logcat -s SelfSignedCertificate:D`.
 
 #### R8 and ProGuard
 
-No action is required. Core `0.2.1` (`ae.network:ni-card-management-sdk-core`) declares the necessary keep rules through `consumerProguardFiles`, and they are merged into your application's shrinker configuration automatically, including under R8 full mode. Do not add `-dontobfuscate` workarounds or remove those rules.
+Core `0.2.2` (`ae.network:ni-card-management-sdk-core`) declares the necessary Gson/R8 keep rules through `consumerProguardFiles`, and they are merged into your application's shrinker configuration automatically. React Native Android releases `2.2.0`–`2.3.1` depend on affected Core artifacts; upgrade to `2.3.2`. Client-side keep rules cannot repair the already-minified AAR.
 
 If you are pinned to an older release that predates those rules, add them to your own `proguard-rules.pro`:
 
@@ -799,8 +799,8 @@ Inspect only test or UAT traffic. Requests can contain authentication tokens, ca
 
 - CocoaPods source tags use `v{version}` format and are resolved from `repository` metadata (fallback to `homepage`).
 - Native Core is pinned on Android (`NiCardManagement_coreSdkVersion`) and in the iOS podspec prepare_command (XCFramework Release tag). The iOS podspec does not depend on the legacy `NICardManagementSDK` CocoaPod.
-- Current validated Core pin: `0.2.1` (Android Maven + iOS XCFramework).
-- Core `0.2.1` retains the React Native SDK's public API and updates certificate common-name (CN) compatibility.
+- Current validated Core pin: `0.2.2` (Android Maven + iOS XCFramework).
+- Core `0.2.2` retains the React Native SDK's public API and preserves Gson wire field names in minified Android releases.
 - Android library-side New Architecture is opt-in via `NiCardManagement_newArchEnabled`; keep it disabled by default so app-level `newArchEnabled=true` does not make the SDK module run React codegen for third-party dependency specs (which can cause duplicate generated classes such as `RNCSafeAreaProviderManagerDelegate`).
 - Flipper was a desktop debugging platform for inspecting network traffic, logs, React components, layouts, and databases. React Native no longer includes the generated Flipper integration in current templates, so the obsolete, release-only `ReactNativeFlipper.java` no-op scaffold was removed. It did not initialize Flipper or import Flipper libraries, and no Flipper dependency remains in the JavaScript, Android, or iOS dependency graphs. Use React Native DevTools for the supported debugging workflow; removing the scaffold does not affect application runtime behavior.
 - Jetifier rewrites dependencies from the legacy Android Support Library (`android.support.*`) to AndroidX (`androidx.*`). It is disabled because the current dependency graph is AndroidX-native, avoiding unnecessary transformation during builds. Restore `android.enableJetifier=true` only if a future dependency still contains legacy support-library references and fails to build without rewriting.

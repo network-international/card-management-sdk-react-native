@@ -31,7 +31,7 @@ yarn install --immutable
 
 > Since the project relies on Yarn workspaces, you cannot use [`npm`](https://github.com/npm/cli) for development.
 
-For the iOS example, run `bash scripts/prepare-core-ios.sh` before installing pods. The local path pod does not run CocoaPods' `prepare_command`. The script downloads Core 0.2.1 and verifies its checksum. It refuses to overwrite a different existing framework.
+For the iOS example, run `bash scripts/prepare-core-ios.sh` before installing pods. The local path pod does not run CocoaPods' `prepare_command`. The script downloads Core 0.2.2 and verifies its checksum. It refuses to overwrite a different existing framework.
 
 The [example app](/example/) demonstrates usage of the library. You need to run it to test any changes you make.
 

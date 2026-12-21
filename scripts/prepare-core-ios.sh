@@ -2,8 +2,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="0.2.1"
-CHECKSUM="e97a03c975f2e8b8b1395b7b99b789134d6a97d8f6cf2791f86d7d328a90c05d"
+VERSION="0.2.2"
+CHECKSUM="7e6d466bec1f7a7bbf3bef4d5ce46bbbb2d7f3f104da616b69cbde57587ff4f0"
 FRAMEWORK="NICardManagementSDKCore.xcframework"
 DEST="${ROOT}/ios/Frameworks/${FRAMEWORK}"
 TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/nicard-core.XXXXXXXX")"
