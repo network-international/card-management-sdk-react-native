@@ -12,7 +12,7 @@ const { tmpdir } = require('node:os');
 const path = require('node:path');
 
 const checksum =
-  'e97a03c975f2e8b8b1395b7b99b789134d6a97d8f6cf2791f86d7d328a90c05d';
+  '7e6d466bec1f7a7bbf3bef4d5ce46bbbb2d7f3f104da616b69cbde57587ff4f0';
 
 (process.platform === 'win32' ? describe.skip : describe)(
   'prepare-core-ios',
@@ -73,7 +73,7 @@ const checksum =
     it('installs a verified framework and accepts an identical cached copy', () => {
       expect(prepare().status).toBe(0);
       expect(readFileSync(curlLog, 'utf8')).toBe(
-        'https://github.com/network-international/card-management-sdk-core/releases/download/0.2.1/NICardManagementSDKCore.xcframework.zip'
+        'https://github.com/network-international/card-management-sdk-core/releases/download/0.2.2/NICardManagementSDKCore.xcframework.zip'
       );
       expect(readFileSync(path.join(framework, 'Info.plist'), 'utf8')).toBe(
         'verified'
