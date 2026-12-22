@@ -1930,7 +1930,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-ni-card-management (2.3.2):
+  - react-native-ni-card-management (2.3.3):
     - boost
     - DoubleConversion
     - fast_float
@@ -2981,8 +2981,8 @@ SPEC CHECKSUMS:
   fast_float: b32c788ed9c6a8c584d114d0047beda9664e7cc6
   FBLazyVector: d153c0a7ab3a2c865dd311cb3a5418cd66b658e6
   fmt: 530618a01105dae0fa3a2f27c81ae11fa8f67eac
-  glog: e56ede4028c4b7418e6b1195a36b1656bb35e225
-  hermes-engine: ee638f491f48750d4184cb060798321e1dcd103c
+  glog: 9c7bd858f1402a8e680d1637276210773c093b76
+  hermes-engine: a94dd3309ab1f83ec2b711f6a2776f636799b78c
   RCT-Folly: 36c4f904fb6cd0219dcb76b94e9502d2a72fab0b
   RCTDeprecation: debcd5d989dc39edd50d61566b56e96da1c167b0
   RCTRequired: f06ef156c6b0244ac76aa51ef2e830a1a13004c8
@@ -3020,7 +3020,7 @@ SPEC CHECKSUMS:
   React-Mapbuffer: 187c03c70cba972bba8786b581897d8e1ae6bdc3
   React-microtasksnativemodule: e130d410da41cad9b9776c492e6f8c07ad7b34df
   React-mutationobservernativemodule: 7f5f4da31e906da2100a432672c55cb2096570e1
-  react-native-ni-card-management: 004509980ccbded7a6967793ac213a7955ae90ba
+  react-native-ni-card-management: d798f309afc4db504b225118d0546a640bf62f05
   react-native-safe-area-context: ebd2c2ece5e6e650a6963184039ec8cfd8960d86
   React-NativeModulesApple: 964558d22b90c45c1ad5900410addd8e2362e9a2
   React-networking: ac799e9c5ccd2d62435a2f41dc2833cc4ec331a8
@@ -3061,6 +3061,6 @@ SPEC CHECKSUMS:
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   Yoga: 0b38f02674a32b9a15de1f41f8680ffa06eaf8ef
 
-PODFILE CHECKSUM: 2e63a692272168290b590c40cf56d016d93f8132
+PODFILE CHECKSUM: 6679d8832369b4737725e3767b05043b63fa2ddc
 
 COCOAPODS: 1.16.2
