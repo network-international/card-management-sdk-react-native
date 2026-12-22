@@ -72,9 +72,9 @@ target 'NiCardManagementExample' do
 
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |build_config|
-        build_config.build_settings['OTHER_CPLUSPLUSFLAGS'] ||= ['$(inherited)']
-        build_config.build_settings['OTHER_CPLUSPLUSFLAGS'] << '-DFOLLY_CFG_NO_COROUTINES=1'
-        build_config.build_settings['OTHER_CPLUSPLUSFLAGS'] << '-DFOLLY_HAS_COROUTINES=0'
+        flags = Array(build_config.build_settings['OTHER_CPLUSPLUSFLAGS'] || '$(inherited)')
+        flags += ['-DFOLLY_CFG_NO_COROUTINES=1', '-DFOLLY_HAS_COROUTINES=0']
+        build_config.build_settings['OTHER_CPLUSPLUSFLAGS'] = flags
       end
     end
 

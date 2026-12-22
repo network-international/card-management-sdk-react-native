@@ -1,3 +1,15 @@
+# React Native Card Management SDK v2.3.3
+
+## Fixes and improvements
+
+- Ship `PrivacyInfo.xcprivacy` through the CocoaPods resource bundle.
+- Pin Android and iOS Core to `0.2.3`, which includes the required iOS bundle version and privacy metadata.
+- Align the wrapper default Android minSdk with Core (`23`).
+- Fix Release archive compiler flags in the iOS example so Folly definitions are separate flags.
+- Document the App Store upload workaround for Core binaries missing `CFBundleShortVersionString`.
+
+---
+
 # React Native Card Management SDK v2.3.2
 
 ## Fixes and improvements
