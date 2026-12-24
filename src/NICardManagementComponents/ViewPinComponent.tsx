@@ -36,7 +36,7 @@ function ViewPinComponent({
         input={input}
         pinType={pinType || NIPinTypeEnum.dynamicFourToSix}
         result={viewPinResult || ''}
-        countdownTime={countdownTime || 0}
+        countdownTime={countdownTime}
       />
       <PinState isLoading={isViewPinLoading} theme={theme} />
       <FeedbackPopup

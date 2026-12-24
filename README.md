@@ -486,8 +486,7 @@ or without specifying the type (pin length)
 
 Parameters: 
 - input - type NIInput - see the explanation above. This is a required parameter.
-- __timer__ - type number - offers possibility to set the display time of the PIN, expressed in seconds. Using value "0" for this parameter, the PIN will be displayed indefinitely. After the countdown, the PIN will be masked.
-This is a required parameter.
+- __timer__ - type number - optional - the display time of the PIN, expressed in seconds, up to 60. If it is omitted, zero or negative, the PIN is displayed for 30 seconds. After the countdown, the PIN will be masked.
 - the __timer__ property will be added at input object like below.
 
 ```javascript

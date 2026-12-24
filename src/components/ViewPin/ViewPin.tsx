@@ -11,6 +11,10 @@ import {
 import { type NIViewPin } from '../../interfaces/NiInterfaces';
 import CapturePin from '../Pin/CapturePin';
 import localLabels from '../../utils/localization';
+import {
+  pinDisplaySeconds,
+  startPinDisplayTimer,
+} from '../../utils/pinDisplayTimer';
 
 function ViewPin({
   pinType,
@@ -18,8 +22,9 @@ function ViewPin({
   result,
   countdownTime,
 }: NIViewPin): JSX.Element {
+  const displaySeconds = pinDisplaySeconds(countdownTime);
   const [showPin, setShowPin] = useState<boolean>(true);
-  const [pinCount, setPinCount] = useState<number>(countdownTime);
+  const [pinCount, setPinCount] = useState<number>(displaySeconds);
 
   const { displayAttributes } = input || {};
   const language =
@@ -49,17 +54,15 @@ function ViewPin({
   };
 
   useEffect(() => {
-    if (result && countdownTime > 0) {
-      let counter = 0;
-      let interval = setInterval(() => {
-        setPinCount(countdownTime - 1 - counter);
-        if (++counter > countdownTime - 1) {
-          setShowPin(false);
-          clearInterval(interval);
-        }
-      }, 1000);
+    if (!result) {
+      return undefined;
     }
-  }, [result, countdownTime]);
+    setShowPin(true);
+    setPinCount(displaySeconds);
+    return startPinDisplayTimer(displaySeconds, setPinCount, () =>
+      setShowPin(false)
+    );
+  }, [result, displaySeconds]);
 
   return (
     <View style={styles.container}>

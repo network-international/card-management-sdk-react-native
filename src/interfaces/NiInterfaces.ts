@@ -209,7 +209,7 @@ export interface NIViewPin {
   pinType: NIPinTypeEnum;
   input: NiInputInterface | null;
   result: string;
-  countdownTime: number;
+  countdownTime?: number;
 }
 export interface NISetUpNewCardPin {
   setPin: {
