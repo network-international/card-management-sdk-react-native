@@ -23,7 +23,7 @@ function SetPinScreen({ navigation, route }: SetPinProps): JSX.Element {
         result: string | null = null
       ) => {
         logCallback('SetPinScreen - callback', error, result);
-        goBackWithFeedback(navigation, error, result);
+        goBackWithFeedback(navigation, error);
       }}
     />
   );

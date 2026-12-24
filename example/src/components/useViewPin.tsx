@@ -21,6 +21,7 @@ export const UseViewPinHook = ({
     error: viewPinError,
     isLoading,
     onViewPin,
+    clearResult,
   } = useViewPin();
   const onComplete = React.useEffectEvent(callback);
 
@@ -30,10 +31,12 @@ export const UseViewPinHook = ({
         cardInput_VIEW_PIN,
         (error: NIErrorResponse | null, result: string | null = null) => {
           logCallback('onViewPin example', error, result);
+          // This demo never shows the PIN, so drop it as soon as it arrives.
+          clearResult();
           onComplete();
         }
       ),
-    [onViewPin]
+    [onViewPin, clearResult]
   );
 
   (!!viewPinResult || !!viewPinError) &&

@@ -6,14 +6,13 @@ import type { RootStackParamList } from '../navigation/RootNavigator';
 
 export function goBackWithFeedback(
   navigation: NativeStackNavigationProp<RootStackParamList>,
-  error: NIErrorResponse | null,
-  result: string | null
+  error: NIErrorResponse | null
 ): void {
   InteractionManager.runAfterInteractions(() => {
     requestAnimationFrame(() => {
       Alert.alert(
         error ? 'Error' : 'Success',
-        error?.message || result || 'Operation completed.'
+        error?.message || 'Operation completed.'
       );
     });
   });

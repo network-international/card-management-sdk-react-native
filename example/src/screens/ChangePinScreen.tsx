@@ -25,7 +25,7 @@ function ChangePinScreen({ navigation, route }: ChangePinProps): JSX.Element {
         result: string | null = null
       ) => {
         logCallback('ChangePinScreen - callback', error, result);
-        goBackWithFeedback(navigation, error, result);
+        goBackWithFeedback(navigation, error);
       }}
     />
   );
