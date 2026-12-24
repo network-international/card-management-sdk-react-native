@@ -734,8 +734,11 @@ The programmatic interface for the View PIN functionality will return in __viewP
     error: viewPinError,
     isLoading,
     onViewPin,
+    clearResult,
   } = useViewPin();
 ```
+
+Call __clearResult__ as soon as the PIN no longer needs to be shown, so it is not kept in memory. The __ViewPinComponent__ does this automatically when its display timer ends.
 
 
 ### NICardManagement wrapper

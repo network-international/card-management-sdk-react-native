@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useEffectEvent, useState } from 'react';
 import { Text, type TextStyle, View } from 'react-native';
 
 import styles from './styles';
@@ -21,10 +21,18 @@ function ViewPin({
   input,
   result,
   countdownTime,
+  onExpire,
 }: NIViewPin): JSX.Element {
   const displaySeconds = pinDisplaySeconds(countdownTime);
   const [showPin, setShowPin] = useState<boolean>(true);
   const [pinCount, setPinCount] = useState<number>(displaySeconds);
+  const [maskedLength, setMaskedLength] = useState<number>(0);
+  const expire = useEffectEvent((pinLength: number) => {
+    setMaskedLength(pinLength);
+    setShowPin(false);
+    onExpire?.();
+  });
+  const displayedPin = showPin ? result : '*'.repeat(maskedLength);
 
   const { displayAttributes } = input || {};
   const language =
@@ -60,16 +68,16 @@ function ViewPin({
     setShowPin(true);
     setPinCount(displaySeconds);
     return startPinDisplayTimer(displaySeconds, setPinCount, () =>
-      setShowPin(false)
+      expire(result.length)
     );
   }, [result, displaySeconds]);
 
   return (
     <View style={styles.container}>
-      {result && (
+      {!!displayedPin && (
         <CapturePin
           setPin={{
-            pin: result,
+            pin: displayedPin,
             setPin: (pin: string) => pin,
             pinEditable: false,
           }}

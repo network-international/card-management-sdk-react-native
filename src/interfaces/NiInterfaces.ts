@@ -210,6 +210,7 @@ export interface NIViewPin {
   input: NiInputInterface | null;
   result: string;
   countdownTime?: number;
+  onExpire?: () => void;
 }
 export interface NISetUpNewCardPin {
   setPin: {
