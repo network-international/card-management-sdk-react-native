@@ -1,3 +1,17 @@
+# React Native Card Management SDK (unreleased)
+
+## Behaviour change
+
+- **View PIN `timer`: `0` no longer shows the PIN indefinitely.** When `timer` is omitted, `0` or negative, the PIN is now shown for 30 seconds, and any value is capped at 60 seconds. Apps that relied on `timer: 0` to keep the PIN on screen must pass an explicit duration.
+
+## Fixes and improvements
+
+- When the View PIN display time ends, the PIN is removed from memory and only a masked placeholder stays on screen.
+- `useViewPin` now also returns `clearResult`, so apps that render the PIN themselves can drop it once it is no longer shown.
+- The example app no longer logs SDK callback results or shows them in alerts.
+
+---
+
 # React Native Card Management SDK v2.3.3
 
 ## Fixes and improvements

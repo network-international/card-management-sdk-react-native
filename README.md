@@ -367,7 +367,8 @@ by specifying the type (pin length)
         error: NIErrorResponse | null,
         result: string | null = null
       ) => {
-        console.log('ChangePinView', { error, result });
+        // Avoid logging `result`; it can contain sensitive data.
+        console.log('ChangePinView', { error, hasResult: !!result });
         callback();  // implement your callback
       }}
     />
@@ -382,7 +383,8 @@ or without specifying the type (pin length)
         error: NIErrorResponse | null,
         result: string | null = null
       ) => {
-        console.log('ChangePinView', { error, result });
+        // Avoid logging `result`; it can contain sensitive data.
+        console.log('ChangePinView', { error, hasResult: !!result });
         callback(); // implement your callback
       }}
     />
