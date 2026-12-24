@@ -6,6 +6,7 @@ import type { NIErrorResponse } from '@networkinternational/ni-card-management-s
 import { type RootStackParamList } from '../navigation/RootNavigator';
 import { InputContext } from './ContextView';
 import { goBackWithFeedback } from '../utils/goBackWithFeedback';
+import { logCallback } from '../utils/logCallback';
 
 type VerifyPinProps = NativeStackScreenProps<RootStackParamList, 'VerifyPin'>;
 
@@ -21,8 +22,8 @@ function VerifyPinScreen({ navigation, route }: VerifyPinProps): JSX.Element {
         error: NIErrorResponse | null,
         result: string | null = null
       ) => {
-        console.log('VerifyPinScreen - callback', { error, result });
-        goBackWithFeedback(navigation, error, result);
+        logCallback('VerifyPinScreen - callback', error, result);
+        goBackWithFeedback(navigation, error);
       }}
     />
   );

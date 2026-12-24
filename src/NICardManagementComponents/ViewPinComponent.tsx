@@ -22,6 +22,7 @@ function ViewPinComponent({
     error: viewPinError,
     isLoading: isViewPinLoading,
     onViewPin,
+    clearResult: clearViewPinResult,
   } = useViewPin();
 
   useEffect(() => {
@@ -36,7 +37,8 @@ function ViewPinComponent({
         input={input}
         pinType={pinType || NIPinTypeEnum.dynamicFourToSix}
         result={viewPinResult || ''}
-        countdownTime={countdownTime || 0}
+        countdownTime={countdownTime}
+        onExpire={clearViewPinResult}
       />
       <PinState isLoading={isViewPinLoading} theme={theme} />
       <FeedbackPopup

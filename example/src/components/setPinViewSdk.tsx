@@ -7,6 +7,7 @@ import {
 } from '@networkinternational/ni-card-management-sdk';
 
 import { TEST_INPUT } from '../config/config';
+import { logCallback } from '../utils/logCallback';
 
 interface SetPinViewSdkInterface {
   callback: () => void;
@@ -24,7 +25,7 @@ export function SetPinViewSdk({
         error: NIErrorResponse | null,
         result: string | null = null
       ) => {
-        console.log('SetPinView', { error, result });
+        logCallback('SetPinView', error, result);
         callback();
       }}
     />

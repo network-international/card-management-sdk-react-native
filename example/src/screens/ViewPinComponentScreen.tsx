@@ -6,6 +6,7 @@ import { InputContext } from './ContextView';
 import { ViewPinComponent } from '@networkinternational/ni-card-management-sdk';
 import type { NIErrorResponse } from '@networkinternational/ni-card-management-sdk';
 import { View, type TextStyle } from 'react-native';
+import { logCallback } from '../utils/logCallback';
 
 type ViewPinProps = NativeStackScreenProps<
   RootStackParamList,
@@ -32,7 +33,7 @@ function ViewPinComponentScreen({ route }: ViewPinProps): JSX.Element {
           error: NIErrorResponse | null,
           result: string | null = null
         ) => {
-          console.log('ViewPinComponentScreen - callback', { error, result });
+          logCallback('ViewPinComponentScreen - callback', error, result);
         }}
       />
     </View>

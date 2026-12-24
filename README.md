@@ -367,7 +367,8 @@ by specifying the type (pin length)
         error: NIErrorResponse | null,
         result: string | null = null
       ) => {
-        console.log('ChangePinView', { error, result });
+        // Avoid logging `result`; it can contain sensitive data.
+        console.log('ChangePinView', { error, hasResult: !!result });
         callback();  // implement your callback
       }}
     />
@@ -382,7 +383,8 @@ or without specifying the type (pin length)
         error: NIErrorResponse | null,
         result: string | null = null
       ) => {
-        console.log('ChangePinView', { error, result });
+        // Avoid logging `result`; it can contain sensitive data.
+        console.log('ChangePinView', { error, hasResult: !!result });
         callback(); // implement your callback
       }}
     />
@@ -486,8 +488,7 @@ or without specifying the type (pin length)
 
 Parameters: 
 - input - type NIInput - see the explanation above. This is a required parameter.
-- __timer__ - type number - offers possibility to set the display time of the PIN, expressed in seconds. Using value "0" for this parameter, the PIN will be displayed indefinitely. After the countdown, the PIN will be masked.
-This is a required parameter.
+- __timer__ - type number - optional - the display time of the PIN, expressed in seconds, up to 60. If it is omitted, zero or negative, the PIN is displayed for 30 seconds. After the countdown, the PIN will be masked.
 - the __timer__ property will be added at input object like below.
 
 ```javascript
@@ -735,8 +736,11 @@ The programmatic interface for the View PIN functionality will return in __viewP
     error: viewPinError,
     isLoading,
     onViewPin,
+    clearResult,
   } = useViewPin();
 ```
+
+Call __clearResult__ as soon as the PIN no longer needs to be shown, so it is not kept in memory. The __ViewPinComponent__ does this automatically when its display timer ends.
 
 
 ### NICardManagement wrapper

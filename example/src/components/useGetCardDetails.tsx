@@ -8,6 +8,7 @@ import {
   NIThemeEnum,
 } from '@networkinternational/ni-card-management-sdk';
 import { TEST_INPUT, cardInput } from '../config/config';
+import { logCallback } from '../utils/logCallback';
 
 interface UseGetCardDetailsHookInterface {
   callback: () => void;
@@ -28,7 +29,7 @@ export const UseGetCardDetailsHook = ({
       onGetCardDetails(
         cardInput,
         (error: NIErrorResponse | null, result: string | null = null) => {
-          console.log('onGetCardDetails example', { error, result });
+          logCallback('onGetCardDetails example', error, result);
           onComplete();
         }
       ),
@@ -36,11 +37,11 @@ export const UseGetCardDetailsHook = ({
   );
 
   (!!getCardDetailsResult || !!getCardDetailsError) &&
-    console.log('useGetCardDetails hook', {
-      getCardDetailsResult,
+    logCallback(
+      'useGetCardDetails hook',
       getCardDetailsError,
-      isLoading,
-    });
+      getCardDetailsResult
+    );
 
   const theme = TEST_INPUT.displayAttributes?.theme;
   const textMain: TextStyle = {

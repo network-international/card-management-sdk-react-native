@@ -36,5 +36,7 @@ export const useViewPin = () => {
     []
   );
 
-  return { result, error, isLoading, onViewPin };
+  const clearResult = useCallback(() => setResult(null), []);
+
+  return { result, error, isLoading, onViewPin, clearResult };
 };

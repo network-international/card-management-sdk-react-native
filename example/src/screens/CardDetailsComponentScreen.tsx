@@ -6,6 +6,7 @@ import {
   type NIErrorResponse,
 } from '@networkinternational/ni-card-management-sdk';
 import { InputContext } from './ContextView';
+import { logCallback } from '../utils/logCallback';
 
 function CardDetailsComponentScreen(): JSX.Element {
   const { inputData: input } = React.useContext(InputContext);
@@ -18,10 +19,7 @@ function CardDetailsComponentScreen(): JSX.Element {
           error: NIErrorResponse | null,
           result: string | null = null
         ) => {
-          console.log('CardDetailsComponentScreen - callback', {
-            error,
-            result,
-          });
+          logCallback('CardDetailsComponentScreen - callback', error, result);
         }}
       />
     </View>
