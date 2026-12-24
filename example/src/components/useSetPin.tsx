@@ -8,6 +8,7 @@ import {
   NIThemeEnum,
 } from '@networkinternational/ni-card-management-sdk';
 import { TEST_INPUT, cardInput } from '../config/config';
+import { logCallback } from '../utils/logCallback';
 
 interface UseSetPinHookInterface {
   callback: () => void;
@@ -24,7 +25,7 @@ export const UseSetPinHook = ({
         '1234',
         cardInput,
         (error: NIErrorResponse | null, result: string | null = null) => {
-          console.log('onSetPin example', { error, result });
+          logCallback('onSetPin example', error, result);
           onComplete();
         }
       ),

@@ -9,6 +9,7 @@ import {
 
 import { TEST_INPUT_VIEW_PIN } from '../config/config';
 import { StyleSheet, Text, type TextStyle } from 'react-native';
+import { logCallback } from '../utils/logCallback';
 
 interface ViewPinViewSdkInterface {
   callback: () => void;
@@ -30,7 +31,7 @@ export function ViewPinViewSdk({
           error: NIErrorResponse | null,
           result: string | null = null
         ) => {
-          console.log('ViewPinView', { error, result });
+          logCallback('ViewPinView', error, result);
         }}
       />
       <Text style={[styles.textMain, textMain]} onPress={callback}>

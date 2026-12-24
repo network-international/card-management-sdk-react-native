@@ -8,6 +8,7 @@ import {
   NIThemeEnum,
 } from '@networkinternational/ni-card-management-sdk';
 import { TEST_INPUT_VIEW_PIN, cardInput_VIEW_PIN } from '../config/config';
+import { logCallback } from '../utils/logCallback';
 
 interface UseViewPinHookInterface {
   callback: () => void;
@@ -28,7 +29,7 @@ export const UseViewPinHook = ({
       onViewPin(
         cardInput_VIEW_PIN,
         (error: NIErrorResponse | null, result: string | null = null) => {
-          console.log('onViewPin example', { error, result });
+          logCallback('onViewPin example', error, result);
           onComplete();
         }
       ),
@@ -36,11 +37,7 @@ export const UseViewPinHook = ({
   );
 
   (!!viewPinResult || !!viewPinError) &&
-    console.log('useViewPin hook', {
-      viewPinResult,
-      viewPinError,
-      isLoading,
-    });
+    logCallback('useViewPin hook', viewPinError, viewPinResult);
 
   const theme = TEST_INPUT_VIEW_PIN.displayAttributes?.theme;
   const textMain: TextStyle = {

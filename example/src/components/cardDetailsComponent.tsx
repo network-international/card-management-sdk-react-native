@@ -8,6 +8,7 @@ import {
 } from '@networkinternational/ni-card-management-sdk';
 
 import { TEST_INPUT } from '../config/config';
+import { logCallback } from '../utils/logCallback';
 
 interface CardDetailsComponentSdkInterface {
   callback: () => void;
@@ -27,7 +28,7 @@ export function CardDetailsComponentSdk({
           error: NIErrorResponse | null,
           result: string | null = null
         ) => {
-          console.log('CardDetailsComponent', { error, result });
+          logCallback('CardDetailsComponent', error, result);
         }}
       />
       <Text style={[styles.textMain, textMain]} onPress={callback}>

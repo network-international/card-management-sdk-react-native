@@ -8,6 +8,7 @@ import {
 import { type RootStackParamList } from '../navigation/RootNavigator';
 import { InputContext } from './ContextView';
 import { goBackWithFeedback } from '../utils/goBackWithFeedback';
+import { logCallback } from '../utils/logCallback';
 
 type ChangePinProps = NativeStackScreenProps<RootStackParamList, 'ChangePin'>;
 
@@ -23,7 +24,7 @@ function ChangePinScreen({ navigation, route }: ChangePinProps): JSX.Element {
         error: NIErrorResponse | null,
         result: string | null = null
       ) => {
-        console.log('ChangePinScreen - callback', { error, result });
+        logCallback('ChangePinScreen - callback', error, result);
         goBackWithFeedback(navigation, error, result);
       }}
     />
